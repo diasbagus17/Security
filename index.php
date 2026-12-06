@@ -27,237 +27,127 @@ if ($role === 4 && $page === 'view_dokumen') {
     <!-- CSS Kustom untuk Tabel Padat -->
     <link rel="stylesheet" href="css/view_dokumen.css">
 
-    <style>
-        body { 
-            overflow-x: hidden; 
-            background-color: #f4f6f9; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        /* --- SIDEBAR MINIMALIS & STATIS --- */
-        #sidebar {
-            min-width: 260px;
-            max-width: 260px;
-            min-height: 100vh;
-            background-color: #1e293b; /* Warna abu-abu gelap kebiruan modern */
-            color: #cbd5e1; 
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-        }
-
-        #sidebar .sidebar-heading {
-            padding: 1.5rem 1.25rem;
-            background-color: #0f172a;
-            border-bottom: 1px solid #334155;
-        }
-
-        #sidebar .user-profile {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid #334155;
-            background-color: rgba(15, 23, 42, 0.3);
-        }
-
-        /* Tautan Menu */
-        #sidebar .list-group-item {
-            background-color: transparent;
-            color: #cbd5e1; 
-            border: none;
-            padding: 10px 1.25rem;
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s ease-in-out;
-            margin: 4px 10px;
-            border-radius: 6px;
-        }
-
-        #sidebar .list-group-item i {
-            font-size: 1rem;
-            width: 24px;
-            text-align: center;
-            margin-right: 10px;
-            color: #94a3b8;
-        }
-
-        #sidebar .list-group-item:hover {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-
-        #sidebar .list-group-item:hover i {
-            color: #ffffff;
-        }
-
-        #sidebar .list-group-item.active {
-            background-color: #2563eb; 
-            color: #ffffff;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-        }
-
-        #sidebar .list-group-item.active i {
-            color: #ffffff;
-        }
-
-        /* Sub-menu styling */
-        #doSubMenu ul {
-            list-style: none;
-            padding-left: 0;
-            margin: 5px 10px 5px 25px;
-        }
-
-        #doSubMenu ul li a {
-            padding: 8px 12px;
-            font-size: 0.9rem;
-            color: #cbd5e1; 
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        #doSubMenu ul li a:hover {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-
-        #doSubMenu ul li a.active-sub {
-            color: #ffffff;
-            background-color: #2563eb;
-            font-weight: 500;
-        }
-
-        #content {
-            width: 100%;
-            padding: 24px;
-        }
-
-        .navbar-custom {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-        }
-    </style>
+    <!-- Tema tampilan (sidebar, top bar, komponen) -->
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 
     <div class="d-flex">
         <!-- SIDEBAR -->
-        <div id="sidebar" class="d-flex flex-column flex-shrink-0">
-            <div class="sidebar-heading">
-                <h5 class="text-white fw-bold mb-0 d-flex align-items-center">
-                    D-OUT
-                </h5>
-                <div class="text-light opacity-75 mt-1" style="font-size: 11px; line-height: 1.3;">
-                    Document Out Tracking System<br>PT CPI – Plant Ngoro
-                </div>
-            </div>
-
-            <div class="user-profile">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div class="d-flex align-items-center">
-                        <div class="bg-primary bg-opacity-25 rounded-circle p-2 text-primary me-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
-                            <i class="fas fa-user fs-6"></i>
-                        </div>
-                        <div>
-                            <strong class="text-white fs-6 d-block" style="line-height: 1.1; font-size: 0.9rem !important;"><?= h($_SESSION['nama'] ?? 'User'); ?></strong>
-                            <span class="badge bg-primary text-white mt-1 px-2 py-1" style="font-size: 9px; letter-spacing: 0.5px;">
-                                <?= h($_SESSION['bagian'] ?? '-'); ?>
-                            </span>
-                        </div>
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <a href="index" class="sidebar-brand">
+                    <div class="brand-logo">
+                        <img src="logo.png" alt="D-OUT">
                     </div>
-                    <!-- Menu Ganti Password Minimalis (Icon Kunci) di sebelah kanan profil user -->
-                    <?php if (in_array($role, [1, 2, 3, 4, 5, 99], true)): ?>
-                        <a href="index?page=ganti_password" class="btn btn-sm btn-link text-light p-1 text-decoration-none <?= ($page == 'ganti_password') ? 'text-primary' : 'opacity-75'; ?>" title="Ganti Password">
-                            <i class="fas fa-key fs-6"></i>
-                        </a>
-                    <?php endif; ?>
-                </div>
+                    <div class="brand-text">
+                        <div class="brand-name">D-OUT</div>
+                        <div class="brand-sub">Document Out Tracking</div>
+                    </div>
+                </a>
             </div>
 
             <!-- MENU NAVIGASI SIDEBAR -->
-            <ul class="list-group list-group-flush my-3 px-2">
+            <ul class="components">
 
                 <!-- MENU UTAMA: DELIVERY ORDER (Disembunyikan jika role 4) -->
                 <?php if (in_array($role, [1, 2, 3, 5, 99], true)): ?>
                     <?php
                     $is_do_active = ($page == 'view_dokumen' || $page == 'analisa' || $page == 'laporan_selisih' || $page == 'tambah' || $page == 'edit_dokumen');
                     ?>
-                    <div>
-                        <a href="#doSubMenu" data-bs-toggle="collapse" class="list-group-item d-flex justify-content-between align-items-center <?= $is_do_active ? 'active' : ''; ?>">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-clipboard-list"></i>
-                                <span>Delivery Order</span>
-                            </div>
-                            <i class="fas fa-chevron-down small"></i>
+                    <li class="<?= $is_do_active ? 'has-active' : ''; ?>">
+                        <a href="#doSubMenu" data-bs-toggle="collapse" class="dropdown-toggle-custom" aria-expanded="<?= $is_do_active ? 'true' : 'false'; ?>">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span class="menu-label">Delivery Order</span>
+                            <i class="fas fa-chevron-down arrow"></i>
                         </a>
 
                         <!-- KONTEN SUB-MENU (Collapse) -->
                         <div class="collapse <?= $is_do_active ? 'show' : ''; ?>" id="doSubMenu">
-                            <ul>
-                                <li class="my-1">
-                                    <a href="index?page=view_dokumen" class="<?= ($page == 'view_dokumen' || $page == 'edit_dokumen') ? 'active-sub' : ''; ?>">
-                                        <i class="fas fa-list me-2" style="width: 16px;"></i> Data Dokumen
+                            <ul class="submenu">
+                                <li>
+                                    <a href="index?page=view_dokumen" class="<?= ($page == 'view_dokumen' || $page == 'edit_dokumen') ? 'active' : ''; ?>">
+                                        <i class="fas fa-list"></i> <span class="menu-label">Data Dokumen</span>
                                     </a>
                                 </li>
 
                                 <!-- SUB-MENU CEK SELISIH DATA -->
                                 <?php if ($role === 2 || $role === 5 || $role === 99): ?>
-                                <li class="my-1">
-                                    <a href="index.php?page=analisa" class="<?= ($page == 'analisa' || $page == 'laporan_selisih') ? 'active-sub' : ''; ?>">
-                                        <i class="fas fa-chart-bar me-2" style="width: 16px;"></i> Cek Selisih Data
+                                <li>
+                                    <a href="index.php?page=analisa" class="<?= ($page == 'analisa' || $page == 'laporan_selisih') ? 'active' : ''; ?>">
+                                        <i class="fas fa-chart-bar"></i> <span class="menu-label">Cek Selisih Data</span>
                                     </a>
                                 </li>
                                 <?php endif; ?>
                             </ul>
                         </div>
-                    </div>
+                    </li>
                 <?php endif; ?>
 
                 <!-- MENU UTAMA: SJ MANUAL -->
                 <?php if (in_array($role, [1, 2, 3, 4, 5, 99], true)): ?>
-                    <a href="index?page=sj_manual" class="list-group-item <?= ($page == 'sj_manual') ? 'active' : ''; ?>">
-                        <i class="fas fa-file-alt"></i> SJ Manual
-                    </a>
+                    <li class="<?= ($page == 'sj_manual') ? 'active' : ''; ?>">
+                        <a href="index?page=sj_manual">
+                            <i class="fas fa-file-alt"></i> <span class="menu-label">SJ Manual</span>
+                        </a>
+                    </li>
                 <?php endif; ?>
 
                 <!-- MENU UTAMA: KENDARAAN -->
                 <?php if (in_array($role, [1, 2, 3, 4, 99], true)): ?>
-                    <a href="index?page=kendaraan" class="list-group-item <?= ($page == 'kendaraan') ? 'active' : ''; ?>">
-                        <i class="fas fa-truck"></i> Kendaraan
-                    </a>
+                    <li class="<?= ($page == 'kendaraan') ? 'active' : ''; ?>">
+                        <a href="index?page=kendaraan">
+                            <i class="fas fa-truck"></i> <span class="menu-label">Kendaraan</span>
+                        </a>
+                    </li>
                 <?php endif; ?>
 
                 <!-- MENU TAMBAH USER: Khusus Role 99 (Admin) -->
                 <?php if ($role === 99): ?>
-                    <a href="index?page=tambah_user" class="list-group-item <?= ($page == 'tambah_user') ? 'active' : ''; ?>">
-                        <i class="fas fa-user-plus"></i> Tambah User
-                    </a>
+                    <li class="<?= ($page == 'tambah_user') ? 'active' : ''; ?>">
+                        <a href="index?page=tambah_user">
+                            <i class="fas fa-user-plus"></i> <span class="menu-label">Tambah User</span>
+                        </a>
+                    </li>
                 <?php endif; ?>
 
                 <!-- MENU LOG AKTIVITAS: Khusus Administrator (Role 99) -->
                 <?php if ($role === 99): ?>
-                    <a href="index?page=log_aktivitas" class="list-group-item <?= ($page == 'log_aktivitas') ? 'active' : ''; ?>">
-                        <i class="fas fa-history"></i> Log Aktivitas
-                    </a>
+                    <li class="<?= ($page == 'log_aktivitas') ? 'active' : ''; ?>">
+                        <a href="index?page=log_aktivitas">
+                            <i class="fas fa-history"></i> <span class="menu-label">Log Aktivitas</span>
+                        </a>
+                    </li>
                 <?php endif; ?>
             </ul>
 
-            <div class="mt-auto p-3 border-top border-secondary border-opacity-25">
-                <a href="logout.php" class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center py-2" style="border-color: #475569; font-size: 0.85rem;">
-                    <i class="fas fa-sign-out-alt me-2"></i> Logout
-                </a>
-            </div>
-        </div>
+            <!-- AREA BAWAH: Akun + Logout -->
+            <ul class="components sidebar-bottom">
+                <?php if (in_array($role, [1, 2, 3, 4, 5, 99], true)): ?>
+                    <li class="<?= ($page == 'ganti_password') ? 'active' : ''; ?>">
+                        <a href="index?page=ganti_password">
+                            <i class="fas fa-key"></i> <span class="menu-label">Ganti Password</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
+                <li>
+                    <a href="logout.php" class="text-danger">
+                        <i class="fas fa-sign-out-alt"></i> <span class="menu-label">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
         <!-- KONTEN UTAMA -->
         <div id="content">
             <nav class="navbar navbar-expand-lg navbar-custom shadow-sm mb-4 px-4 py-2">
-                <div class="container-fluid px-0">
-                    <span class="text-secondary small fw-medium"><i class="far fa-calendar-alt me-2"></i><?= h(date('d M Y')); ?></span>
+                <div class="container-fluid px-0 d-flex justify-content-between align-items-center">
+                    <div class="topbar-user">
+                        <span class="ava"><i class="fas fa-user"></i></span>
+                        <span>Halo, <strong><?= h($_SESSION['nama'] ?? 'User'); ?></strong></span>
+                        <span class="topbar-role"><?= h($_SESSION['bagian'] ?? '-'); ?></span>
+                    </div>
+                    <span class="topbar-date"><i class="far fa-calendar-alt"></i><?= h(date('d M Y')); ?></span>
                 </div>
             </nav>
 

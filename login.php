@@ -80,44 +80,89 @@ if (isset($_POST['login'])) {
     <link rel="icon" type="image/png" href="logo.png">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body class="login-body">
-    <div class="container px-3">
-        <div class="login-container row g-0">
+    <div class="login-shell">
 
-            <!-- SISI KIRI: WALLPAPER / LOGO -->
-            <div class="col-md-6 d-none d-md-block login-image-side" style="background-image: url('logo.png'); background-size: contain; background-repeat: no-repeat; background-position: center; background-color: #ffffff;">
+        <!-- PANEL BRAND (KIRI) -->
+        <aside class="login-aside">
+            <div class="lg-brand">
+                <div class="lg-logo"><img src="logo.png" alt="D-OUT"></div>
+                <div>
+                    <div class="name">D-OUT</div>
+                    <div class="sub">Document Out Tracking System</div>
+                </div>
             </div>
 
-            <!-- SISI KANAN: FORM LOGIN -->
-            <div class="col-md-6 login-form-side">
-                <div class="login-header-text text-center mb-4">
-                    <h4 class="fw-bold text-dark">D-OUT</h4>
-                    <p class="text-muted small mb-0">Document Out Tracking System</p>
+            <div class="lg-hero">
+                <h1>Dokumen keluar <span>tercatat</span>, terpantau, terkontrol.</h1>
+                <p>Kelola Delivery Order, surat jalan manual, dan data kendaraan keluar masuk di satu tempat. PT CPI &ndash; Plant Ngoro.</p>
+                <ul class="lg-points">
+                    <li><span class="ico"><i class="fas fa-clipboard-list"></i></span> Data Delivery Order &amp; cek selisih</li>
+                    <li><span class="ico"><i class="fas fa-file-alt"></i></span> Pencatatan SJ Manual</li>
+                    <li><span class="ico"><i class="fas fa-truck"></i></span> Monitoring kendaraan</li>
+                </ul>
+            </div>
+
+            <div class="lg-foot">&copy; <?= date('Y'); ?> D-OUT &middot; PT CPI Plant Ngoro</div>
+        </aside>
+
+        <!-- PANEL FORM (KANAN) -->
+        <main class="login-main">
+            <div class="login-card">
+
+                <div class="lg-mobile-brand">
+                    <div class="m-logo"><img src="logo.png" alt="D-OUT"></div>
+                    <div class="m-name">D-OUT</div>
+                </div>
+
+                <div class="lg-heading">
+                    <h2>Selamat datang</h2>
+                    <p>Masuk dengan akun Anda untuk melanjutkan.</p>
                 </div>
 
                 <?php if ($error !== ''): ?>
-                    <div class="alert alert-danger py-2 small"><?= h($error); ?></div>
+                    <div class="lg-alert" role="alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span><?= h($error); ?></span>
+                    </div>
                 <?php endif; ?>
 
                 <form action="" method="POST" autocomplete="off">
                     <?= csrf_field(); ?>
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Username</label>
-                        <input type="text" name="username" class="form-control" placeholder="Masukkan username..." required autofocus maxlength="50">
+                    <div class="lg-field">
+                        <label for="username">Username</label>
+                        <div class="lg-input">
+                            <i class="fas fa-user lead"></i>
+                            <input type="text" id="username" name="username" placeholder="Masukkan username..." required autofocus maxlength="50">
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Password</label>
-                        <input type="password" name="password" class="form-control" placeholder="Masukkan password..." required maxlength="255">
+                    <div class="lg-field">
+                        <label for="password">Password</label>
+                        <div class="lg-input">
+                            <i class="fas fa-lock lead"></i>
+                            <input type="password" id="password" name="password" placeholder="Masukkan password..." required maxlength="255">
+                            <button type="button" class="lg-eye" id="lgEye" tabindex="-1" aria-label="Tampilkan password"><i class="fas fa-eye"></i></button>
+                        </div>
                     </div>
-                    <div class="d-grid mt-4">
-                        <button type="submit" name="login" class="btn btn-dark py-2 fw-bold">Login</button>
-                    </div>
+                    <button type="submit" name="login" class="lg-btn">Login</button>
                 </form>
-            </div>
 
-        </div>
+                <div class="lg-footer">&copy; <?= date('Y'); ?> D-OUT &middot; PT CPI Plant Ngoro</div>
+            </div>
+        </main>
+
     </div>
+
+    <script>
+    document.getElementById('lgEye').addEventListener('click', function () {
+        var i = document.getElementById('password'), ic = this.querySelector('i');
+        var show = i.type === 'password';
+        i.type = show ? 'text' : 'password';
+        ic.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+    });
+    </script>
 </body>
 </html>
